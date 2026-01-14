@@ -1,0 +1,2184 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>structures: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">go-data-structures/structures/array.go (94.7%)</option>
+				
+				<option value="file1">go-data-structures/structures/dlist.go (96.8%)</option>
+				
+				<option value="file2">go-data-structures/structures/hash.go (98.2%)</option>
+				
+				<option value="file3">go-data-structures/structures/list.go (86.7%)</option>
+				
+				<option value="file4">go-data-structures/structures/queue.go (100.0%)</option>
+				
+				<option value="file5">go-data-structures/structures/serialize.go (85.3%)</option>
+				
+				<option value="file6">go-data-structures/structures/stack.go (100.0%)</option>
+				
+				<option value="file7">go-data-structures/structures/tree.go (91.2%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package structures
+
+import (
+        "fmt"
+        "strings"
+)
+
+type Array struct {
+        data     []string 
+        size     int      
+        capacity int      
+}
+
+func NewArray() *Array <span class="cov8" title="1">{
+        return &amp;Array{
+                data:     make([]string, 0),
+                size:     0,
+                capacity: 0,
+        }
+}</span>
+
+func (a *Array) ensureCapacity(newSize int) <span class="cov8" title="1">{
+        if newSize &lt;= a.capacity </span><span class="cov8" title="1">{
+                return 
+        }</span>
+
+        <span class="cov8" title="1">newCapacity := 4
+        if a.capacity != 0 </span><span class="cov8" title="1">{
+                newCapacity = a.capacity * 2
+        }</span>
+
+        <span class="cov8" title="1">for newCapacity &lt; newSize </span><span class="cov8" title="1">{
+                newCapacity *= 2
+        }</span>
+
+        <span class="cov8" title="1">newData := make([]string, newCapacity)
+        for i := 0; i &lt; a.size; i++ </span><span class="cov8" title="1">{
+                newData[i] = a.data[i]
+        }</span>
+
+        <span class="cov8" title="1">a.data = newData
+        a.capacity = newCapacity</span>
+}
+
+func (a *Array) AddHead(val string) <span class="cov8" title="1">{
+        a.ensureCapacity(a.size + 1)
+
+        for i := a.size; i &gt; 0; i-- </span><span class="cov8" title="1">{
+                a.data[i] = a.data[i-1]
+        }</span>
+
+        <span class="cov8" title="1">a.data[0] = val
+        a.size++</span>
+}
+
+func (a *Array) AddTail(val string) <span class="cov8" title="1">{
+        a.ensureCapacity(a.size + 1)
+        a.data[a.size] = val
+        a.size++
+}</span>
+
+func (a *Array) AddAt(idx int, val string) <span class="cov8" title="1">{
+        if idx &lt; 0 || idx &gt; a.size </span><span class="cov8" title="1">{
+                return 
+        }</span>
+
+        <span class="cov8" title="1">a.ensureCapacity(a.size + 1)
+
+        for i := a.size; i &gt; idx; i-- </span><span class="cov8" title="1">{
+                a.data[i] = a.data[i-1]
+        }</span>
+
+        <span class="cov8" title="1">a.data[idx] = val
+        a.size++</span>
+}
+
+func (a *Array) DeleteHead() <span class="cov8" title="1">{
+        if a.size == 0 </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">for i := 0; i &lt; a.size-1; i++ </span><span class="cov8" title="1">{
+                a.data[i] = a.data[i+1]
+        }</span>
+
+        <span class="cov8" title="1">a.size--
+        a.data[a.size] = ""</span> 
+}
+
+func (a *Array) DeleteTail() <span class="cov8" title="1">{
+        if a.size == 0 </span><span class="cov8" title="1">{
+                return 
+        }</span>
+        <span class="cov8" title="1">a.size--
+        a.data[a.size] = ""</span>
+}
+
+func (a *Array) DeleteAt(idx int) <span class="cov8" title="1">{
+        if idx &lt; 0 || idx &gt;= a.size </span><span class="cov8" title="1">{
+                return 
+        }</span>
+
+        <span class="cov8" title="1">for i := idx; i &lt; a.size-1; i++ </span><span class="cov8" title="1">{
+                a.data[i] = a.data[i+1]
+        }</span>
+
+        <span class="cov8" title="1">a.size--
+        a.data[a.size] = ""</span> 
+}
+
+func (a *Array) GetAt(idx int) string <span class="cov8" title="1">{
+        if idx &lt; 0 || idx &gt;= a.size </span><span class="cov8" title="1">{
+                return "[INVALID_INDEX]"
+        }</span>
+        <span class="cov8" title="1">return a.data[idx]</span>
+}
+
+func (a *Array) ReplaceAt(idx int, val string) <span class="cov8" title="1">{
+        if idx &lt; 0 || idx &gt;= a.size </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">a.data[idx] = val</span>
+}
+
+func (a *Array) Length() int <span class="cov8" title="1">{
+        return a.size
+}</span>
+
+func (a *Array) Print() <span class="cov8" title="1">{
+        if a.size == 0 </span><span class="cov0" title="0">{
+                fmt.Println("Массив пуст.")
+                return
+        }</span>
+
+        <span class="cov8" title="1">var sb strings.Builder
+        sb.WriteString(fmt.Sprintf("Массив [%d/%d]: ", a.size, a.capacity))
+
+        for i := 0; i &lt; a.size; i++ </span><span class="cov8" title="1">{
+                sb.WriteString(a.data[i])
+                if i &lt; a.size-1 </span><span class="cov0" title="0">{
+                        sb.WriteString(" -&gt; ")
+                }</span>
+        }
+
+        <span class="cov8" title="1">fmt.Println(sb.String())</span>
+}
+
+func (a *Array) Clear() <span class="cov8" title="1">{
+        a.data = make([]string, 0)
+        a.size = 0
+        a.capacity = 0
+}</span>
+
+func (a *Array) GetSize() int <span class="cov0" title="0">{
+        return a.size
+}</span>
+
+func (a *Array) IsEmpty() bool <span class="cov8" title="1">{
+        return a.size == 0
+}</span>
+
+func (a *Array) Find(val string) bool <span class="cov8" title="1">{
+        for i := 0; i &lt; a.size; i++ </span><span class="cov8" title="1">{
+                if a.data[i] == val </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (a *Array) IndexOf(val string) int <span class="cov8" title="1">{
+        for i := 0; i &lt; a.size; i++ </span><span class="cov8" title="1">{
+                if a.data[i] == val </span><span class="cov8" title="1">{
+                        return i
+                }</span>
+        }
+        <span class="cov8" title="1">return -1</span>
+}
+
+func (a *Array) Capacity() int <span class="cov8" title="1">{
+        return a.capacity
+}</pre>
+		
+		<pre class="file" id="file1" style="display: none">package structures
+
+import (
+        "fmt"
+        "strings"
+)
+
+type DListNode struct {
+        Value string
+        Next  *DListNode
+        Prev  *DListNode
+}
+
+type DList struct {
+        head *DListNode
+        tail *DListNode
+}
+
+func NewDList() *DList <span class="cov8" title="1">{
+        return &amp;DList{}
+}</span>
+
+func (d *DList) AddHead(val string) <span class="cov8" title="1">{
+        node := &amp;DListNode{Value: val, Next: d.head}
+        if d.head != nil </span><span class="cov8" title="1">{
+                d.head.Prev = node
+        }</span>
+        <span class="cov8" title="1">d.head = node
+        if d.tail == nil </span><span class="cov8" title="1">{
+                d.tail = node
+        }</span>
+}
+
+func (d *DList) AddTail(val string) <span class="cov8" title="1">{
+        node := &amp;DListNode{Value: val, Prev: d.tail}
+        if d.tail != nil </span><span class="cov8" title="1">{
+                d.tail.Next = node
+        }</span>
+        <span class="cov8" title="1">d.tail = node
+        if d.head == nil </span><span class="cov8" title="1">{
+                d.head = node
+        }</span>
+}
+
+func (d *DList) DeleteHead() <span class="cov8" title="1">{
+        if d.head == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">if d.head == d.tail </span><span class="cov8" title="1">{
+                d.head, d.tail = nil, nil
+                return
+        }</span>
+        <span class="cov8" title="1">d.head = d.head.Next
+        d.head.Prev = nil</span>
+}
+
+func (d *DList) DeleteTail() <span class="cov8" title="1">{
+        if d.tail == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">if d.head == d.tail </span><span class="cov8" title="1">{
+                d.head, d.tail = nil, nil
+                return
+        }</span>
+        <span class="cov8" title="1">d.tail = d.tail.Prev
+        d.tail.Next = nil</span>
+}
+
+func (d *DList) DeleteByValue(val string) <span class="cov8" title="1">{
+        current := d.head
+        for current != nil </span><span class="cov8" title="1">{
+                if current.Value == val </span><span class="cov8" title="1">{
+                        if current.Prev != nil </span><span class="cov8" title="1">{
+                                current.Prev.Next = current.Next
+                        }</span> else<span class="cov0" title="0"> {
+                                d.head = current.Next
+                        }</span>
+                        <span class="cov8" title="1">if current.Next != nil </span><span class="cov8" title="1">{
+                                current.Next.Prev = current.Prev
+                        }</span> else<span class="cov0" title="0"> {
+                                d.tail = current.Prev
+                        }</span>
+                        <span class="cov8" title="1">return</span>
+                }
+                <span class="cov8" title="1">current = current.Next</span>
+        }
+}
+
+func (d *DList) Find(val string) bool <span class="cov8" title="1">{
+        current := d.head
+        for current != nil </span><span class="cov8" title="1">{
+                if current.Value == val </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+                <span class="cov8" title="1">current = current.Next</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (d *DList) PrintForward() <span class="cov8" title="1">{
+        if d.head == nil </span><span class="cov8" title="1">{
+                fmt.Println("Список пуст.")
+                return
+        }</span>
+        <span class="cov8" title="1">var values []string
+        current := d.head
+        for current != nil </span><span class="cov8" title="1">{
+                values = append(values, current.Value)
+                current = current.Next
+        }</span>
+        <span class="cov8" title="1">fmt.Printf("Список: %s\n", strings.Join(values, " &lt;-&gt; "))</span>
+}
+
+func (d *DList) PrintBackward() <span class="cov8" title="1">{
+        if d.tail == nil </span><span class="cov8" title="1">{
+                fmt.Println("Список пуст.")
+                return
+        }</span>
+        <span class="cov8" title="1">var values []string
+        current := d.tail
+        for current != nil </span><span class="cov8" title="1">{
+                values = append(values, current.Value)
+                current = current.Prev
+        }</span>
+        <span class="cov8" title="1">fmt.Printf("Список (обратный): %s\n", strings.Join(values, " &lt;-&gt; "))</span>
+}
+
+func (d *DList) Clear() <span class="cov8" title="1">{
+        d.head, d.tail = nil, nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package structures
+
+import (
+        "fmt"
+)
+
+type ChainHashNode struct {
+        Key  string
+        Val  string
+        Next *ChainHashNode
+}
+
+type ChainHash struct {
+        table []*ChainHashNode
+        cap   int
+}
+
+func NewChainHash(capacity int) *ChainHash <span class="cov8" title="1">{
+        table := make([]*ChainHashNode, capacity)
+        return &amp;ChainHash{table: table, cap: capacity}
+}</span>
+
+func (h *ChainHash) hash(key string) int <span class="cov8" title="1">{
+        hash := 0
+        for _, ch := range key </span><span class="cov8" title="1">{
+                hash = (hash*31 + int(ch)) % h.cap
+        }</span>
+        <span class="cov8" title="1">if hash &lt; 0 </span><span class="cov0" title="0">{
+                hash = -hash
+        }</span>
+        <span class="cov8" title="1">return hash</span>
+}
+
+func (h *ChainHash) Insert(key, value string) <span class="cov8" title="1">{
+        idx := h.hash(key)
+        head := h.table[idx]
+        current := head
+
+        for current != nil </span><span class="cov8" title="1">{
+                if current.Key == key </span><span class="cov8" title="1">{
+                        current.Val = value
+                        return
+                }</span>
+                <span class="cov8" title="1">current = current.Next</span>
+        }
+
+        <span class="cov8" title="1">newNode := &amp;ChainHashNode{Key: key, Val: value, Next: head}
+        h.table[idx] = newNode</span>
+}
+
+func (h *ChainHash) Delete(key string) bool <span class="cov8" title="1">{
+        idx := h.hash(key)
+        current := h.table[idx]
+        var prev *ChainHashNode
+
+        for current != nil </span><span class="cov8" title="1">{
+                if current.Key == key </span><span class="cov8" title="1">{
+                        if prev != nil </span><span class="cov8" title="1">{
+                                prev.Next = current.Next
+                        }</span> else<span class="cov8" title="1"> {
+                                h.table[idx] = current.Next
+                        }</span>
+                        <span class="cov8" title="1">return true</span>
+                }
+                <span class="cov8" title="1">prev = current
+                current = current.Next</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (h *ChainHash) Find(key string) string <span class="cov8" title="1">{
+        idx := h.hash(key)
+        current := h.table[idx]
+
+        for current != nil </span><span class="cov8" title="1">{
+                if current.Key == key </span><span class="cov8" title="1">{
+                        return current.Val
+                }</span>
+                <span class="cov8" title="1">current = current.Next</span>
+        }
+        <span class="cov8" title="1">return ""</span>
+}
+
+func (h *ChainHash) Print() <span class="cov8" title="1">{
+        hasItems := false
+        for i := 0; i &lt; h.cap; i++ </span><span class="cov8" title="1">{
+                if h.table[i] != nil </span><span class="cov8" title="1">{
+                        hasItems = true
+                        fmt.Printf("[%d]: ", i)
+                        current := h.table[i]
+                        for current != nil </span><span class="cov8" title="1">{
+                                fmt.Printf("%s-&gt;%s", current.Key, current.Val)
+                                if current.Next != nil </span><span class="cov8" title="1">{
+                                        fmt.Print(" -&gt; ")
+                                }</span>
+                                <span class="cov8" title="1">current = current.Next</span>
+                        }
+                        <span class="cov8" title="1">fmt.Print("  ")</span>
+                }
+        }
+        <span class="cov8" title="1">if !hasItems </span><span class="cov8" title="1">{
+                fmt.Print("пусто")
+        }</span>
+        <span class="cov8" title="1">fmt.Println()</span>
+}
+
+type OpenHashEntry struct {
+        Key     string
+        Val     string
+        Used    bool
+        Deleted bool
+}
+
+type OpenHash struct {
+        table []OpenHashEntry
+        cap   int
+}
+
+func NewOpenHash(capacity int) *OpenHash <span class="cov8" title="1">{
+        table := make([]OpenHashEntry, capacity)
+        return &amp;OpenHash{table: table, cap: capacity}
+}</span>
+
+func (h *OpenHash) hash(key string) int <span class="cov8" title="1">{
+        hash := 0
+        for _, ch := range key </span><span class="cov8" title="1">{
+                hash = (hash*31 + int(ch)) % h.cap
+        }</span>
+        <span class="cov8" title="1">if hash &lt; 0 </span><span class="cov0" title="0">{
+                hash = -hash
+        }</span>
+        <span class="cov8" title="1">return hash</span>
+}
+
+func (h *OpenHash) Insert(key, value string) <span class="cov8" title="1">{
+        idx := h.hash(key)
+        start := idx
+
+        for </span><span class="cov8" title="1">{
+                if !h.table[idx].Used &amp;&amp; !h.table[idx].Deleted </span><span class="cov8" title="1">{
+                        h.table[idx] = OpenHashEntry{Key: key, Val: value, Used: true}
+                        return
+                }</span>
+                <span class="cov8" title="1">if h.table[idx].Used &amp;&amp; h.table[idx].Key == key </span><span class="cov8" title="1">{
+                        h.table[idx].Val = value
+                        return
+                }</span>
+                <span class="cov8" title="1">if h.table[idx].Deleted </span><span class="cov8" title="1">{
+                        h.table[idx] = OpenHashEntry{Key: key, Val: value, Used: true}
+                        return
+                }</span>
+
+                <span class="cov8" title="1">idx = (idx + 1) % h.cap
+                if idx == start </span><span class="cov8" title="1">{
+                        fmt.Println("Таблица переполнена")
+                        return
+                }</span>
+        }
+}
+
+func (h *OpenHash) Delete(key string) bool <span class="cov8" title="1">{
+        idx := h.hash(key)
+        start := idx
+
+        for </span><span class="cov8" title="1">{
+                if h.table[idx].Used &amp;&amp; h.table[idx].Key == key </span><span class="cov8" title="1">{
+                        h.table[idx].Used = false
+                        h.table[idx].Deleted = true
+                        return true
+                }</span>
+                <span class="cov8" title="1">if !h.table[idx].Used &amp;&amp; !h.table[idx].Deleted </span><span class="cov8" title="1">{
+                        return false
+                }</span>
+                <span class="cov8" title="1">idx = (idx + 1) % h.cap
+                if idx == start </span><span class="cov8" title="1">{
+                        return false
+                }</span>
+        }
+}
+
+func (h *OpenHash) Find(key string) string <span class="cov8" title="1">{
+        idx := h.hash(key)
+        start := idx
+
+        for </span><span class="cov8" title="1">{
+                if h.table[idx].Used &amp;&amp; h.table[idx].Key == key </span><span class="cov8" title="1">{
+                        return h.table[idx].Val
+                }</span>
+                <span class="cov8" title="1">if !h.table[idx].Used &amp;&amp; !h.table[idx].Deleted </span><span class="cov8" title="1">{
+                        return ""
+                }</span>
+                <span class="cov8" title="1">idx = (idx + 1) % h.cap
+                if idx == start </span><span class="cov8" title="1">{
+                        return ""
+                }</span>
+        }
+}
+
+func (h *OpenHash) Print() <span class="cov8" title="1">{
+        hasItems := false
+        for i := 0; i &lt; h.cap; i++ </span><span class="cov8" title="1">{
+                if h.table[i].Used </span><span class="cov8" title="1">{
+                        hasItems = true
+                        fmt.Printf("[%d]%s-&gt;%s  ", i, h.table[i].Key, h.table[i].Val)
+                }</span> else<span class="cov8" title="1"> if h.table[i].Deleted </span><span class="cov8" title="1">{
+                        hasItems = true
+                        fmt.Printf("[%d](удалено)  ", i)
+                }</span>
+        }
+        <span class="cov8" title="1">if !hasItems </span><span class="cov8" title="1">{
+                fmt.Print("пусто")
+        }</span>
+        <span class="cov8" title="1">fmt.Println()</span>
+}
+
+// текущая ёмкость хэша
+func (h *ChainHash) Cap() int <span class="cov8" title="1">{
+    return h.cap
+}</span>
+
+func (h *OpenHash) Cap() int <span class="cov8" title="1">{
+    return h.cap
+}</pre>
+		
+		<pre class="file" id="file3" style="display: none">package structures
+
+import (
+        "fmt"
+        "strings"
+)
+
+type ListNode struct {
+        Value string
+        Next  *ListNode
+}
+
+type List struct {
+        head *ListNode
+}
+
+func NewList() *List <span class="cov8" title="1">{
+        return &amp;List{}
+}</span>
+
+func (l *List) AddHead(val string) <span class="cov8" title="1">{
+        l.head = &amp;ListNode{Value: val, Next: l.head}
+}</span>
+
+func (l *List) AddTail(val string) <span class="cov8" title="1">{
+        if l.head == nil </span><span class="cov8" title="1">{
+                l.head = &amp;ListNode{Value: val}
+                return
+        }</span>
+        <span class="cov8" title="1">current := l.head
+        for current.Next != nil </span><span class="cov8" title="1">{
+                current = current.Next
+        }</span>
+        <span class="cov8" title="1">current.Next = &amp;ListNode{Value: val}</span>
+}
+
+func (l *List) DeleteHead() <span class="cov8" title="1">{
+        if l.head == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">l.head = l.head.Next</span>
+}
+
+func (l *List) DeleteTail() <span class="cov8" title="1">{
+        if l.head == nil </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">if l.head.Next == nil </span><span class="cov0" title="0">{
+                l.head = nil
+                return
+        }</span>
+        <span class="cov8" title="1">current := l.head
+        for current.Next.Next != nil </span><span class="cov0" title="0">{
+                current = current.Next
+        }</span>
+        <span class="cov8" title="1">current.Next = nil</span>
+}
+
+func (l *List) DeleteByValue(val string) <span class="cov8" title="1">{
+        if l.head == nil </span><span class="cov0" title="0">{
+                return
+        }</span>
+        <span class="cov8" title="1">if l.head.Value == val </span><span class="cov0" title="0">{
+                l.head = l.head.Next
+                return
+        }</span>
+        <span class="cov8" title="1">current := l.head
+        for current.Next != nil &amp;&amp; current.Next.Value != val </span><span class="cov8" title="1">{
+                current = current.Next
+        }</span>
+        <span class="cov8" title="1">if current.Next != nil </span><span class="cov8" title="1">{
+                current.Next = current.Next.Next
+        }</span>
+}
+
+func (l *List) Find(val string) bool <span class="cov8" title="1">{
+        current := l.head
+        for current != nil </span><span class="cov8" title="1">{
+                if current.Value == val </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+                <span class="cov8" title="1">current = current.Next</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (l *List) PrintForward() <span class="cov8" title="1">{
+        if l.head == nil </span><span class="cov8" title="1">{
+                fmt.Println("Список пуст.")
+                return
+        }</span>
+        <span class="cov8" title="1">var values []string
+        current := l.head
+        for current != nil </span><span class="cov8" title="1">{
+                values = append(values, current.Value)
+                current = current.Next
+        }</span>
+        <span class="cov8" title="1">fmt.Printf("Список: %s\n", strings.Join(values, " -&gt; "))</span>
+}
+
+func (l *List) PrintBackward() <span class="cov8" title="1">{
+        if l.head == nil </span><span class="cov0" title="0">{
+                fmt.Println("Список пуст.")
+                return
+        }</span>
+        <span class="cov8" title="1">values := l.collectValues()
+        for i, j := 0, len(values)-1; i &lt; j; i, j = i+1, j-1 </span><span class="cov8" title="1">{
+                values[i], values[j] = values[j], values[i]
+        }</span>
+        <span class="cov8" title="1">fmt.Printf("Список (обратный): %s\n", strings.Join(values, " &lt;- "))</span>
+}
+
+func (l *List) collectValues() []string <span class="cov8" title="1">{
+        var values []string
+        current := l.head
+        for current != nil </span><span class="cov8" title="1">{
+                values = append(values, current.Value)
+                current = current.Next
+        }</span>
+        <span class="cov8" title="1">return values</span>
+}
+
+func (l *List) Clear() <span class="cov8" title="1">{
+        l.head = nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package structures
+
+import (
+        "fmt"
+        "strings"
+)
+
+type QueueNode struct {
+        Value string
+        Next  *QueueNode
+}
+
+type Queue struct {
+        head *QueueNode
+        tail *QueueNode
+}
+
+func NewQueue() *Queue <span class="cov8" title="1">{
+        return &amp;Queue{}
+}</span>
+
+func (q *Queue) Enqueue(val string) <span class="cov8" title="1">{
+        node := &amp;QueueNode{Value: val}
+        if q.tail == nil </span><span class="cov8" title="1">{
+                q.head, q.tail = node, node
+                return
+        }</span>
+        <span class="cov8" title="1">q.tail.Next = node
+        q.tail = node</span>
+}
+
+func (q *Queue) Dequeue() string <span class="cov8" title="1">{
+        if q.head == nil </span><span class="cov8" title="1">{
+                return "[QUEUE_EMPTY]"
+        }</span>
+        <span class="cov8" title="1">val := q.head.Value
+        q.head = q.head.Next
+        if q.head == nil </span><span class="cov8" title="1">{
+                q.tail = nil
+        }</span>
+        <span class="cov8" title="1">return val</span>
+}
+
+func (q *Queue) Peek() string <span class="cov8" title="1">{
+        if q.head == nil </span><span class="cov8" title="1">{
+                return "[QUEUE_EMPTY]"
+        }</span>
+        <span class="cov8" title="1">return q.head.Value</span>
+}
+
+func (q *Queue) Print() <span class="cov8" title="1">{
+        if q.head == nil </span><span class="cov8" title="1">{
+                fmt.Println("Очередь пуста.")
+                return
+        }</span>
+        <span class="cov8" title="1">var values []string
+        current := q.head
+        for current != nil </span><span class="cov8" title="1">{
+                values = append(values, current.Value)
+                current = current.Next
+        }</span>
+        <span class="cov8" title="1">fmt.Printf("Очередь: %s\n", strings.Join(values, " -&gt; "))</span>
+}
+
+func (q *Queue) IsEmpty() bool <span class="cov8" title="1">{
+        return q.head == nil
+}</span>
+
+func (q *Queue) Clear() <span class="cov8" title="1">{
+        q.head, q.tail = nil, nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package structures
+
+import (
+        "bufio"
+        "encoding/binary"
+        "encoding/json"
+        "os"
+        "strconv"
+)
+
+func (a *Array) SaveToFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        
+        writer.WriteString(strconv.Itoa(a.size) + "\n")
+        
+        for i := 0; i &lt; a.size; i++ </span><span class="cov8" title="1">{
+                writer.WriteString(a.data[i] + "\n")
+        }</span>
+        
+        <span class="cov8" title="1">return writer.Flush()</span>
+}
+
+func (a *Array) LoadFromFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        scanner := bufio.NewScanner(file)
+        
+        if !scanner.Scan() </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        
+        <span class="cov8" title="1">size, err := strconv.Atoi(scanner.Text())
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">a.Clear()
+        a.ensureCapacity(size)
+        
+        for i := 0; i &lt; size &amp;&amp; scanner.Scan(); i++ </span><span class="cov8" title="1">{
+                a.data[i] = scanner.Text()
+                a.size++
+        }</span>
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (l *List) SaveToFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        
+        count := 0
+        current := l.head
+        for current != nil </span><span class="cov8" title="1">{
+                count++
+                current = current.Next
+        }</span>
+        
+        <span class="cov8" title="1">writer.WriteString(strconv.Itoa(count) + "\n")
+        
+        current = l.head
+        for current != nil </span><span class="cov8" title="1">{
+                writer.WriteString(current.Value + "\n")
+                current = current.Next
+        }</span>
+        
+        <span class="cov8" title="1">return writer.Flush()</span>
+}
+
+func (l *List) LoadFromFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        scanner := bufio.NewScanner(file)
+        
+        if !scanner.Scan() </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        
+        <span class="cov8" title="1">count, err := strconv.Atoi(scanner.Text())
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">l.head = nil
+        
+        for i := 0; i &lt; count &amp;&amp; scanner.Scan(); i++ </span><span class="cov8" title="1">{
+                if l.head == nil </span><span class="cov8" title="1">{
+                        l.head = &amp;ListNode{Value: scanner.Text()}
+                }</span> else<span class="cov8" title="1"> {
+                        current := l.head
+                        for current.Next != nil </span><span class="cov8" title="1">{
+                                current = current.Next
+                        }</span>
+                        <span class="cov8" title="1">current.Next = &amp;ListNode{Value: scanner.Text()}</span>
+                }
+        }
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (t *BinaryTree) SaveToBinaryFile(filename string) error <span class="cov8" title="1">{
+    file, err := os.Create(filename)
+    if err != nil </span><span class="cov0" title="0">{
+        return err
+    }</span>
+    <span class="cov8" title="1">defer file.Close()
+
+    writer := bufio.NewWriter(file)
+    if err := t.serializeNode(writer, t.root); err != nil </span><span class="cov0" title="0">{
+        return err
+    }</span>
+    <span class="cov8" title="1">return writer.Flush()</span>
+}
+
+func (t *BinaryTree) serializeNode(writer *bufio.Writer, node *TreeNode) error <span class="cov8" title="1">{
+    if node == nil </span><span class="cov8" title="1">{
+        marker := int32(-1)
+        return binary.Write(writer, binary.LittleEndian, marker)
+    }</span>
+    
+    <span class="cov8" title="1">if err := binary.Write(writer, binary.LittleEndian, int32(node.Data)); err != nil </span><span class="cov0" title="0">{
+        return err
+    }</span>
+    
+    <span class="cov8" title="1">if err := t.serializeNode(writer, node.Left); err != nil </span><span class="cov0" title="0">{
+        return err
+    }</span>
+    
+    <span class="cov8" title="1">return t.serializeNode(writer, node.Right)</span>
+}
+
+func (t *BinaryTree) LoadFromBinaryFile(filename string) error <span class="cov8" title="1">{
+    file, err := os.Open(filename)
+    if err != nil </span><span class="cov8" title="1">{
+        return err
+    }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+    reader := bufio.NewReader(file)
+    t.root, err = t.deserializeNode(reader)
+    return err</span>
+}
+
+func (t *BinaryTree) deserializeNode(reader *bufio.Reader) (*TreeNode, error) <span class="cov8" title="1">{
+    var value int32
+    
+    err := binary.Read(reader, binary.LittleEndian, &amp;value)
+    if err != nil </span><span class="cov8" title="1">{
+        return nil, err
+    }</span>
+    
+    <span class="cov8" title="1">if value == -1 </span><span class="cov8" title="1">{
+        return nil, nil
+    }</span>
+    
+    <span class="cov8" title="1">node := &amp;TreeNode{Data: int(value)}
+    
+    node.Left, err = t.deserializeNode(reader)
+    if err != nil </span><span class="cov0" title="0">{
+        return nil, err
+    }</span>
+    
+    <span class="cov8" title="1">node.Right, err = t.deserializeNode(reader)
+    if err != nil </span><span class="cov0" title="0">{
+        return nil, err
+    }</span>
+    
+    <span class="cov8" title="1">return node, nil</span>
+}
+
+func (d *DList) SaveToFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        
+        var values []string
+        current := d.head
+        for current != nil </span><span class="cov8" title="1">{
+                values = append(values, current.Value)
+                current = current.Next
+        }</span>
+        
+        <span class="cov8" title="1">writer.WriteString(strconv.Itoa(len(values)) + "\n")
+        
+        for _, val := range values </span><span class="cov8" title="1">{
+                writer.WriteString(val + "\n")
+        }</span>
+        
+        <span class="cov8" title="1">return writer.Flush()</span>
+}
+
+func (d *DList) LoadFromFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        scanner := bufio.NewScanner(file)
+        
+        if !scanner.Scan() </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+        
+        <span class="cov8" title="1">count, err := strconv.Atoi(scanner.Text())
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">d.head, d.tail = nil, nil
+        
+        for i := 0; i &lt; count &amp;&amp; scanner.Scan(); i++ </span><span class="cov8" title="1">{
+                d.AddTail(scanner.Text())
+        }</span>
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (q *Queue) SaveToFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        
+        var values []string
+        current := q.head
+        for current != nil </span><span class="cov8" title="1">{
+                values = append(values, current.Value)
+                current = current.Next
+        }</span>
+        
+        <span class="cov8" title="1">writer.WriteString(strconv.Itoa(len(values)) + "\n")
+        
+        for _, val := range values </span><span class="cov8" title="1">{
+                writer.WriteString(val + "\n")
+        }</span>
+        
+        <span class="cov8" title="1">return writer.Flush()</span>
+}
+
+func (q *Queue) LoadFromFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        scanner := bufio.NewScanner(file)
+        
+        if !scanner.Scan() </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        
+        <span class="cov8" title="1">count, err := strconv.Atoi(scanner.Text())
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">q.head, q.tail = nil, nil
+        
+        for i := 0; i &lt; count &amp;&amp; scanner.Scan(); i++ </span><span class="cov8" title="1">{
+                q.Enqueue(scanner.Text())
+        }</span>
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (s *Stack) SaveToFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        
+        var values []string
+        current := s.top
+        for current != nil </span><span class="cov8" title="1">{
+                values = append(values, current.Value)
+                current = current.Next
+        }</span>
+        
+        <span class="cov8" title="1">writer.WriteString(strconv.Itoa(len(values)) + "\n")
+        
+        for _, val := range values </span><span class="cov8" title="1">{
+                writer.WriteString(val + "\n")
+        }</span>
+        
+        <span class="cov8" title="1">return writer.Flush()</span>
+}
+
+func (s *Stack) LoadFromFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        scanner := bufio.NewScanner(file)
+        
+        if !scanner.Scan() </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        
+        <span class="cov8" title="1">count, err := strconv.Atoi(scanner.Text())
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">s.top = nil
+        
+        var values []string
+        for i := 0; i &lt; count &amp;&amp; scanner.Scan(); i++ </span><span class="cov8" title="1">{
+                values = append(values, scanner.Text())
+        }</span>
+        
+        <span class="cov8" title="1">for i := len(values) - 1; i &gt;= 0; i-- </span><span class="cov8" title="1">{
+                s.Push(values[i])
+        }</span>
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+type ChainHashEntry struct {
+        Key string `json:"key"`
+        Val string `json:"val"`
+}
+
+func (h *ChainHash) SaveToFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+        
+        var entries []ChainHashEntry
+        for i := 0; i &lt; h.cap; i++ </span><span class="cov8" title="1">{
+                current := h.table[i]
+                for current != nil </span><span class="cov8" title="1">{
+                        entries = append(entries, ChainHashEntry{
+                                Key: current.Key,
+                                Val: current.Val,
+                        })
+                        current = current.Next
+                }</span>
+        }
+
+        <span class="cov8" title="1">encoder := json.NewEncoder(file)
+        encoder.SetIndent("", "  ")
+        
+        data := struct {
+                Capacity int               `json:"capacity"`
+                Entries  []ChainHashEntry `json:"entries"`
+        }{
+                Capacity: h.cap,
+                Entries:  entries,
+        }
+        
+        return encoder.Encode(data)</span>
+}
+
+func (h *ChainHash) LoadFromFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+        
+        decoder := json.NewDecoder(file)
+        
+        var data struct {
+                Capacity int               `json:"capacity"`
+                Entries  []ChainHashEntry `json:"entries"`
+        }
+        
+        if err := decoder.Decode(&amp;data); err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">h.table = make([]*ChainHashNode, data.Capacity)
+        h.cap = data.Capacity
+        
+        for _, entry := range data.Entries </span><span class="cov8" title="1">{
+                h.Insert(entry.Key, entry.Val)
+        }</span>
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+type OpenHashEntrySerializable struct {
+        Key     string `json:"key"`
+        Val     string `json:"val"`
+        Used    bool   `json:"used"`
+        Deleted bool   `json:"deleted"`
+}
+
+func (h *OpenHash) SaveToFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+        
+        var entries []OpenHashEntrySerializable
+        for i := 0; i &lt; h.cap; i++ </span><span class="cov8" title="1">{
+                entries = append(entries, OpenHashEntrySerializable{
+                        Key:     h.table[i].Key,
+                        Val:     h.table[i].Val,
+                        Used:    h.table[i].Used,
+                        Deleted: h.table[i].Deleted,
+                })
+        }</span>
+
+        <span class="cov8" title="1">encoder := json.NewEncoder(file)
+        encoder.SetIndent("", "  ")
+        
+        data := struct {
+                Capacity int                         `json:"capacity"`
+                Entries  []OpenHashEntrySerializable `json:"entries"`
+        }{
+                Capacity: h.cap,
+                Entries:  entries,
+        }
+        
+        return encoder.Encode(data)</span>
+}
+
+func (h *OpenHash) LoadFromFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+        
+        decoder := json.NewDecoder(file)
+        
+        var data struct {
+                Capacity int                         `json:"capacity"`
+                Entries  []OpenHashEntrySerializable `json:"entries"`
+        }
+        
+        if err := decoder.Decode(&amp;data); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">h.table = make([]OpenHashEntry, data.Capacity)
+        h.cap = data.Capacity
+        
+        for i, entry := range data.Entries </span><span class="cov8" title="1">{
+                h.table[i] = OpenHashEntry{
+                        Key:     entry.Key,
+                        Val:     entry.Val,
+                        Used:    entry.Used,
+                        Deleted: entry.Deleted,
+                }
+        }</span>
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+func writeStringBinary(writer *bufio.Writer, s string) error <span class="cov8" title="1">{
+        length := int32(len(s))
+        if err := binary.Write(writer, binary.LittleEndian, length); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">if _, err := writer.WriteString(s); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+func readStringBinary(reader *bufio.Reader) (string, error) <span class="cov8" title="1">{
+        var length int32
+        if err := binary.Read(reader, binary.LittleEndian, &amp;length); err != nil </span><span class="cov8" title="1">{
+                return "", err
+        }</span>
+        
+        <span class="cov8" title="1">buffer := make([]byte, length)
+        if _, err := reader.Read(buffer); err != nil </span><span class="cov0" title="0">{
+                return "", err
+        }</span>
+        
+        <span class="cov8" title="1">return string(buffer), nil</span>
+}
+
+func (a *Array) SaveToBinaryFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        
+        count := int32(a.size)
+        if err := binary.Write(writer, binary.LittleEndian, count); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">for i := 0; i &lt; a.size; i++ </span><span class="cov8" title="1">{
+                if err := writeStringBinary(writer, a.data[i]); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+        }
+        
+        <span class="cov8" title="1">return writer.Flush()</span>
+}
+
+func (a *Array) LoadFromBinaryFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        reader := bufio.NewReader(file)
+        
+        var count int32
+        if err := binary.Read(reader, binary.LittleEndian, &amp;count); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">a.Clear()
+        a.ensureCapacity(int(count))
+        
+        for i := int32(0); i &lt; count; i++ </span><span class="cov8" title="1">{
+                val, err := readStringBinary(reader)
+                if err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                <span class="cov8" title="1">a.data[i] = val
+                a.size++</span>
+        }
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (l *List) SaveToBinaryFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        
+        count := 0
+        current := l.head
+        for current != nil </span><span class="cov8" title="1">{
+                count++
+                current = current.Next
+        }</span>
+        
+        <span class="cov8" title="1">if err := binary.Write(writer, binary.LittleEndian, int32(count)); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">current = l.head
+        for current != nil </span><span class="cov8" title="1">{
+                if err := writeStringBinary(writer, current.Value); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                <span class="cov8" title="1">current = current.Next</span>
+        }
+        
+        <span class="cov8" title="1">return writer.Flush()</span>
+}
+
+func (l *List) LoadFromBinaryFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        reader := bufio.NewReader(file)
+        
+        var count int32
+        if err := binary.Read(reader, binary.LittleEndian, &amp;count); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">l.head = nil
+        
+        var tail *ListNode
+        
+        for i := int32(0); i &lt; count; i++ </span><span class="cov8" title="1">{
+                val, err := readStringBinary(reader)
+                if err != nil </span><span class="cov8" title="1">{
+                        return err
+                }</span>
+                
+                <span class="cov8" title="1">node := &amp;ListNode{Value: val}
+                if l.head == nil </span><span class="cov8" title="1">{
+                        l.head = node
+                        tail = node
+                }</span> else<span class="cov8" title="1"> {
+                        tail.Next = node
+                        tail = node
+                }</span>
+        }
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (d *DList) SaveToBinaryFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        
+        var values []string
+        current := d.head
+        for current != nil </span><span class="cov8" title="1">{
+                values = append(values, current.Value)
+                current = current.Next
+        }</span>
+        
+        <span class="cov8" title="1">if err := binary.Write(writer, binary.LittleEndian, int32(len(values))); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">for _, val := range values </span><span class="cov8" title="1">{
+                if err := writeStringBinary(writer, val); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+        }
+        
+        <span class="cov8" title="1">return writer.Flush()</span>
+}
+
+func (d *DList) LoadFromBinaryFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        reader := bufio.NewReader(file)
+        
+        var count int32
+        if err := binary.Read(reader, binary.LittleEndian, &amp;count); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">d.head, d.tail = nil, nil
+        
+        for i := int32(0); i &lt; count; i++ </span><span class="cov8" title="1">{
+                val, err := readStringBinary(reader)
+                if err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                <span class="cov8" title="1">d.AddTail(val)</span>
+        }
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (q *Queue) SaveToBinaryFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        
+        var values []string
+        current := q.head
+        for current != nil </span><span class="cov8" title="1">{
+                values = append(values, current.Value)
+                current = current.Next
+        }</span>
+        
+        <span class="cov8" title="1">if err := binary.Write(writer, binary.LittleEndian, int32(len(values))); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">for _, val := range values </span><span class="cov8" title="1">{
+                if err := writeStringBinary(writer, val); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+        }
+        
+        <span class="cov8" title="1">return writer.Flush()</span>
+}
+
+func (q *Queue) LoadFromBinaryFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        reader := bufio.NewReader(file)
+        
+        var count int32
+        if err := binary.Read(reader, binary.LittleEndian, &amp;count); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">q.head, q.tail = nil, nil
+        
+        for i := int32(0); i &lt; count; i++ </span><span class="cov8" title="1">{
+                val, err := readStringBinary(reader)
+                if err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                <span class="cov8" title="1">q.Enqueue(val)</span>
+        }
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (s *Stack) SaveToBinaryFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        
+        var values []string
+        current := s.top
+        for current != nil </span><span class="cov8" title="1">{
+                values = append(values, current.Value)
+                current = current.Next
+        }</span>
+        
+        <span class="cov8" title="1">if err := binary.Write(writer, binary.LittleEndian, int32(len(values))); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">for _, val := range values </span><span class="cov8" title="1">{
+                if err := writeStringBinary(writer, val); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+        }
+        
+        <span class="cov8" title="1">return writer.Flush()</span>
+}
+
+func (s *Stack) LoadFromBinaryFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        reader := bufio.NewReader(file)
+        
+        var count int32
+        if err := binary.Read(reader, binary.LittleEndian, &amp;count); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">values := make([]string, count)
+        for i := int32(0); i &lt; count; i++ </span><span class="cov8" title="1">{
+                val, err := readStringBinary(reader)
+                if err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                <span class="cov8" title="1">values[i] = val</span>
+        }
+        
+        <span class="cov8" title="1">s.top = nil
+        
+        for i := len(values) - 1; i &gt;= 0; i-- </span><span class="cov8" title="1">{
+                s.Push(values[i])
+        }</span>
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (h *ChainHash) SaveToBinaryFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        
+        var pairs []struct {
+                key string
+                val string
+        }
+        for i := 0; i &lt; h.cap; i++ </span><span class="cov8" title="1">{
+                current := h.table[i]
+                for current != nil </span><span class="cov8" title="1">{
+                        pairs = append(pairs, struct {
+                                key string
+                                val string
+                        }{
+                                key: current.Key,
+                                val: current.Val,
+                        })
+                        current = current.Next
+                }</span>
+        }
+        
+        <span class="cov8" title="1">if err := binary.Write(writer, binary.LittleEndian, int32(h.cap)); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">if err := binary.Write(writer, binary.LittleEndian, int32(len(pairs))); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">for _, pair := range pairs </span><span class="cov8" title="1">{
+                if err := writeStringBinary(writer, pair.key); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                <span class="cov8" title="1">if err := writeStringBinary(writer, pair.val); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+        }
+        
+        <span class="cov8" title="1">return writer.Flush()</span>
+}
+
+func (h *ChainHash) LoadFromBinaryFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        reader := bufio.NewReader(file)
+        
+        var capacity int32
+        if err := binary.Read(reader, binary.LittleEndian, &amp;capacity); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">var pairCount int32
+        if err := binary.Read(reader, binary.LittleEndian, &amp;pairCount); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">h.table = make([]*ChainHashNode, capacity)
+        h.cap = int(capacity)
+        
+        for i := int32(0); i &lt; pairCount; i++ </span><span class="cov8" title="1">{
+                key, err := readStringBinary(reader)
+                if err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                
+                <span class="cov8" title="1">val, err := readStringBinary(reader)
+                if err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                
+                <span class="cov8" title="1">h.Insert(key, val)</span>
+        }
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (h *OpenHash) SaveToBinaryFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        
+        if err := binary.Write(writer, binary.LittleEndian, int32(h.cap)); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">for i := 0; i &lt; h.cap; i++ </span><span class="cov8" title="1">{
+                flags := byte(0)
+                if h.table[i].Used </span><span class="cov8" title="1">{
+                        flags |= 1 &lt;&lt; 0
+                }</span>
+                <span class="cov8" title="1">if h.table[i].Deleted </span><span class="cov8" title="1">{
+                        flags |= 1 &lt;&lt; 1
+                }</span>
+                
+                <span class="cov8" title="1">if err := writer.WriteByte(flags); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                
+                <span class="cov8" title="1">if h.table[i].Used </span><span class="cov8" title="1">{
+                        if err := writeStringBinary(writer, h.table[i].Key); err != nil </span><span class="cov0" title="0">{
+                                return err
+                        }</span>
+                        <span class="cov8" title="1">if err := writeStringBinary(writer, h.table[i].Val); err != nil </span><span class="cov0" title="0">{
+                                return err
+                        }</span>
+                }
+        }
+        
+        <span class="cov8" title="1">return writer.Flush()</span>
+}
+
+func (h *OpenHash) LoadFromBinaryFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        reader := bufio.NewReader(file)
+        
+        var capacity int32
+        if err := binary.Read(reader, binary.LittleEndian, &amp;capacity); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">h.table = make([]OpenHashEntry, capacity)
+        h.cap = int(capacity)
+        
+        for i := 0; i &lt; h.cap; i++ </span><span class="cov8" title="1">{
+                flags, err := reader.ReadByte()
+                if err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                
+                <span class="cov8" title="1">used := (flags &amp; (1 &lt;&lt; 0)) != 0
+                deleted := (flags &amp; (1 &lt;&lt; 1)) != 0
+                
+                var key, val string
+                if used </span><span class="cov8" title="1">{
+                        key, err = readStringBinary(reader)
+                        if err != nil </span><span class="cov0" title="0">{
+                                return err
+                        }</span>
+                        
+                        <span class="cov8" title="1">val, err = readStringBinary(reader)
+                        if err != nil </span><span class="cov0" title="0">{
+                                return err
+                        }</span>
+                }
+                
+                <span class="cov8" title="1">h.table[i] = OpenHashEntry{
+                        Key:     key,
+                        Val:     val,
+                        Used:    used,
+                        Deleted: deleted,
+                }</span>
+        }
+        
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (t *BinaryTree) SaveToFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Create(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        writer := bufio.NewWriter(file)
+        
+        nodes := []*TreeNode{t.root}
+        serialized := []string{}
+        
+        for len(nodes) &gt; 0 </span><span class="cov8" title="1">{
+                current := nodes[0]
+                nodes = nodes[1:]
+                
+                if current == nil </span><span class="cov8" title="1">{
+                        serialized = append(serialized, "null")
+                }</span> else<span class="cov8" title="1"> {
+                        serialized = append(serialized, strconv.Itoa(current.Data))
+                        nodes = append(nodes, current.Left, current.Right)
+                }</span>
+        }
+        
+        <span class="cov8" title="1">for len(serialized) &gt; 0 &amp;&amp; serialized[len(serialized)-1] == "null" </span><span class="cov8" title="1">{
+                serialized = serialized[:len(serialized)-1]
+        }</span>
+        
+        <span class="cov8" title="1">writer.WriteString(strconv.Itoa(len(serialized)) + "\n")
+        
+        for _, val := range serialized </span><span class="cov8" title="1">{
+                writer.WriteString(val + "\n")
+        }</span>
+        
+        <span class="cov8" title="1">return writer.Flush()</span>
+}
+
+func (t *BinaryTree) LoadFromFile(filename string) error <span class="cov8" title="1">{
+        file, err := os.Open(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">defer file.Close()
+
+        scanner := bufio.NewScanner(file)
+        
+        if !scanner.Scan() </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        
+        <span class="cov8" title="1">count, err := strconv.Atoi(scanner.Text())
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">if count == 0 </span><span class="cov8" title="1">{
+                t.root = nil
+                t.size = 0
+                return nil
+        }</span>
+        
+        <span class="cov8" title="1">values := make([]string, count)
+        for i := 0; i &lt; count &amp;&amp; scanner.Scan(); i++ </span><span class="cov8" title="1">{
+                values[i] = scanner.Text()
+        }</span>
+        
+        <span class="cov8" title="1">if values[0] == "null" </span><span class="cov0" title="0">{
+                t.root = nil
+                t.size = 0
+                return nil
+        }</span>
+        
+        <span class="cov8" title="1">rootVal, err := strconv.Atoi(values[0])
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        
+        <span class="cov8" title="1">t.root = &amp;TreeNode{Data: rootVal}
+        t.size = 1
+        
+        nodes := []*TreeNode{t.root}
+        index := 1
+        
+        for len(nodes) &gt; 0 &amp;&amp; index &lt; count </span><span class="cov8" title="1">{
+                current := nodes[0]
+                nodes = nodes[1:]
+                
+                if index &lt; count &amp;&amp; values[index] != "null" </span><span class="cov8" title="1">{
+                        leftVal, err := strconv.Atoi(values[index])
+                        if err != nil </span><span class="cov0" title="0">{
+                                return err
+                        }</span>
+                        <span class="cov8" title="1">current.Left = &amp;TreeNode{Data: leftVal}
+                        nodes = append(nodes, current.Left)
+                        t.size++</span>
+                }
+                <span class="cov8" title="1">index++
+                
+                if index &lt; count &amp;&amp; values[index] != "null" </span><span class="cov8" title="1">{
+                        rightVal, err := strconv.Atoi(values[index])
+                        if err != nil </span><span class="cov0" title="0">{
+                                return err
+                        }</span>
+                        <span class="cov8" title="1">current.Right = &amp;TreeNode{Data: rightVal}
+                        nodes = append(nodes, current.Right)
+                        t.size++</span>
+                }
+                <span class="cov8" title="1">index++</span>
+        }
+        
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package structures
+
+import (
+        "fmt"
+        "strings"
+)
+
+type StackNode struct {
+        Value string
+        Next  *StackNode
+}
+
+type Stack struct {
+        top *StackNode
+}
+
+func NewStack() *Stack <span class="cov8" title="1">{
+        return &amp;Stack{}
+}</span>
+
+func (s *Stack) Push(val string) <span class="cov8" title="1">{
+        s.top = &amp;StackNode{Value: val, Next: s.top}
+}</span>
+
+func (s *Stack) Pop() string <span class="cov8" title="1">{
+        if s.top == nil </span><span class="cov8" title="1">{
+                return "[STACK_EMPTY]"
+        }</span>
+        <span class="cov8" title="1">val := s.top.Value
+        s.top = s.top.Next
+        return val</span>
+}
+
+func (s *Stack) Peek() string <span class="cov8" title="1">{
+        if s.top == nil </span><span class="cov8" title="1">{
+                return "[STACK_EMPTY]"
+        }</span>
+        <span class="cov8" title="1">return s.top.Value</span>
+}
+
+func (s *Stack) Print() <span class="cov8" title="1">{
+        if s.top == nil </span><span class="cov8" title="1">{
+                fmt.Println("Стек пуст.")
+                return
+        }</span>
+        <span class="cov8" title="1">var values []string
+        current := s.top
+        for current != nil </span><span class="cov8" title="1">{
+                values = append(values, current.Value)
+                current = current.Next
+        }</span>
+        <span class="cov8" title="1">fmt.Printf("Стек (верх -&gt; низ): %s\n", strings.Join(values, " -&gt; "))</span>
+}
+
+func (s *Stack) IsEmpty() bool <span class="cov8" title="1">{
+        return s.top == nil
+}</span>
+
+func (s *Stack) Clear() <span class="cov8" title="1">{
+        s.top = nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package structures
+
+import (
+        "fmt"
+        "math"
+)
+
+type TreeNode struct {
+        Data  int
+        Left  *TreeNode
+        Right *TreeNode
+}
+
+type BinaryTree struct {
+        root *TreeNode
+        size int
+}
+
+func NewBinaryTree() *BinaryTree <span class="cov8" title="1">{
+        return &amp;BinaryTree{}
+}</span>
+
+func (t *BinaryTree) Insert(value int) <span class="cov8" title="1">{
+        node := &amp;TreeNode{Data: value}
+        if t.root == nil </span><span class="cov8" title="1">{
+                t.root = node
+                t.size = 1
+                return
+        }</span>
+
+        // Реализация как полного бинарного дерева
+        <span class="cov8" title="1">nodes := []*TreeNode{t.root}
+        for len(nodes) &gt; 0 </span><span class="cov8" title="1">{
+                current := nodes[0]
+                nodes = nodes[1:]
+
+                if current.Left == nil </span><span class="cov8" title="1">{
+                        current.Left = node
+                        break</span>
+                } else<span class="cov8" title="1"> {
+                        nodes = append(nodes, current.Left)
+                }</span>
+
+                <span class="cov8" title="1">if current.Right == nil </span><span class="cov8" title="1">{
+                        current.Right = node
+                        break</span>
+                } else<span class="cov8" title="1"> {
+                        nodes = append(nodes, current.Right)
+                }</span>
+        }
+        <span class="cov8" title="1">t.size++</span>
+}
+
+func (t *BinaryTree) Search(value int) bool <span class="cov8" title="1">{
+        return t.searchRecursive(t.root, value)
+}</span>
+
+func (t *BinaryTree) searchRecursive(node *TreeNode, value int) bool <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                return false
+        }</span>
+        <span class="cov8" title="1">if node.Data == value </span><span class="cov8" title="1">{
+                return true
+        }</span>
+        <span class="cov8" title="1">return t.searchRecursive(node.Left, value) || t.searchRecursive(node.Right, value)</span>
+}
+
+func (t *BinaryTree) Remove(value int) <span class="cov8" title="1">{
+        if t.root == nil </span><span class="cov8" title="1">{
+                fmt.Println("Нельзя удалить из пустого дерева.")
+                return
+        }</span>
+
+        // Находим узел для удаления и последний узел
+        <span class="cov8" title="1">var target, last *TreeNode
+        nodes := []*TreeNode{t.root}
+        for len(nodes) &gt; 0 </span><span class="cov8" title="1">{
+                current := nodes[0]
+                nodes = nodes[1:]
+
+                if current.Data == value </span><span class="cov8" title="1">{
+                        target = current
+                }</span>
+
+                <span class="cov8" title="1">if current.Left != nil </span><span class="cov8" title="1">{
+                        nodes = append(nodes, current.Left)
+                }</span>
+                <span class="cov8" title="1">if current.Right != nil </span><span class="cov8" title="1">{
+                        nodes = append(nodes, current.Right)
+                }</span>
+
+                <span class="cov8" title="1">last = current</span>
+        }
+
+        <span class="cov8" title="1">if target == nil </span><span class="cov0" title="0">{
+                fmt.Printf("Элемент %d не найден.\n", value)
+                return
+        }</span>
+
+        <span class="cov8" title="1">if target == last </span><span class="cov0" title="0">{
+                t.root = nil
+                t.size = 0
+                return
+        }</span>
+
+        <span class="cov8" title="1">target.Data = last.Data
+        t.removeLastNode(last)
+        t.size--</span>
+}
+
+func (t *BinaryTree) removeLastNode(last *TreeNode) <span class="cov8" title="1">{
+        nodes := []*TreeNode{t.root}
+        for len(nodes) &gt; 0 </span><span class="cov8" title="1">{
+                current := nodes[0]
+                nodes = nodes[1:]
+
+                if current.Left == last </span><span class="cov8" title="1">{
+                        current.Left = nil
+                        return
+                }</span> else<span class="cov8" title="1"> if current.Left != nil </span><span class="cov8" title="1">{
+                        nodes = append(nodes, current.Left)
+                }</span>
+
+                <span class="cov8" title="1">if current.Right == last </span><span class="cov8" title="1">{
+                        current.Right = nil
+                        return
+                }</span> else<span class="cov0" title="0"> if current.Right != nil </span><span class="cov0" title="0">{
+                        nodes = append(nodes, current.Right)
+                }</span>
+        }
+}
+
+func (t *BinaryTree) Print() <span class="cov8" title="1">{
+        if t.root == nil </span><span class="cov8" title="1">{
+                fmt.Println("Дерево пусто.")
+                return
+        }</span>
+
+        <span class="cov8" title="1">levels := int(math.Log2(float64(t.size))) + 1
+        t.printRecursive(t.root, 0, levels)</span>
+}
+
+func (t *BinaryTree) printRecursive(node *TreeNode, level, maxLevel int) <span class="cov8" title="1">{
+        if node == nil || level &gt;= maxLevel </span><span class="cov8" title="1">{
+                return
+        }</span>
+
+        <span class="cov8" title="1">t.printRecursive(node.Right, level+1, maxLevel)
+
+        for i := 0; i &lt; level; i++ </span><span class="cov8" title="1">{
+                fmt.Print("    ")
+        }</span>
+        <span class="cov8" title="1">fmt.Println(node.Data)
+
+        t.printRecursive(node.Left, level+1, maxLevel)</span>
+}
+
+func (t *BinaryTree) Clear() <span class="cov8" title="1">{
+        t.root = nil
+        t.size = 0
+}</span>
+
+func (t *BinaryTree) IsEmpty() bool <span class="cov8" title="1">{
+        return t.root == nil
+}</span>
+
+func (t *BinaryTree) Size() int <span class="cov8" title="1">{
+        return t.size
+}</span>
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
